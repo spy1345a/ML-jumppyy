@@ -12,3 +12,13 @@ is a Basic Ml project , making a bug jump
     - enemy_big = 32 x 32 px
 
 theese values was chose becuse it will scale well without pixalating into a mess
+
+## TO DO
+- [] add gravity
+- [] add bouders collusations and a surafe to the player to stand on
+- [] add jumping
+- [] add obsiticals or bad bugs
+- [] make the bad bugs spawn automatically and in random intervales
+
+### nice to haves
+- animated player and bg for nice efftes (seems easy)
