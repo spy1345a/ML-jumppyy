@@ -1,7 +1,3 @@
-from ast import Constant
-from subprocess import HIGH_PRIORITY_CLASS
-from turtle import width
-
 import pygame
 
 # ======================== config ======================== #
