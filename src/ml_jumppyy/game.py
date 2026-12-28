@@ -1,4 +1,5 @@
 from ast import Constant
+from subprocess import HIGH_PRIORITY_CLASS
 from turtle import width
 
 import pygame
@@ -11,7 +12,12 @@ running = True
 clock = pygame.time.Clock()
 # ===================== End of config ==================== # 
 
-def start_game(width=640,height=360,running=True):
+def start_game(
+                width: int = 640,
+                height: int = 360,
+                running: bool = True,
+                fps: int = 60
+            ) -> None:
 # ======================= Game init ====================== #
     pygame.init()
     screen = pygame.display.set_mode((width, height))
@@ -23,7 +29,7 @@ def start_game(width=640,height=360,running=True):
             if event.type == pygame.QUIT:
                 running = False
     
-    clock.tick(Fps)
+        clock.tick(Fps)
     pygame.quit()
 
 
