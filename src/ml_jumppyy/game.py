@@ -9,15 +9,23 @@ height = 600
 running = True
 # ===================== End of config ==================== # 
 
-
+def start_game(width=800,height=600,running=True):
 # ======================= Game init ====================== #
-pygame.init()
-screen = pygame.display.set_mode((width, height))
+    pygame.init()
+    screen = pygame.display.set_mode((width, height))
 
 # ======================= Gameloop ======================= #
-while running:
-    for event in pygame.event.get():
-        if event.type == pygame.QUIT:
-            running = False
+    while running:
+        for event in pygame.event.get():
+            if event.type == pygame.QUIT:
+                running = False
 
-pygame.quit()
+    pygame.quit()
+
+
+def main():
+    start_game()
+
+
+if __name__ == "__main__":
+    main()
