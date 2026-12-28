@@ -4,12 +4,13 @@ from turtle import width
 import pygame
 
 # ======================== config ======================== #
-width = 800
-height = 600
+width = 640
+height = 360
+Fps = 60
 running = True
 # ===================== End of config ==================== # 
 
-def start_game(width=800,height=600,running=True):
+def start_game(width=640,height=360,running=True):
 # ======================= Game init ====================== #
     pygame.init()
     screen = pygame.display.set_mode((width, height))
