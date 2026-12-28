@@ -8,6 +8,7 @@ width = 640
 height = 360
 Fps = 60
 running = True
+clock = pygame.time.Clock()
 # ===================== End of config ==================== # 
 
 def start_game(width=640,height=360,running=True):
@@ -18,9 +19,11 @@ def start_game(width=640,height=360,running=True):
 # ======================= Gameloop ======================= #
     while running:
         for event in pygame.event.get():
+            # ======== quitting ======== #
             if event.type == pygame.QUIT:
                 running = False
-
+    
+    clock.tick(Fps)
     pygame.quit()
 
 
