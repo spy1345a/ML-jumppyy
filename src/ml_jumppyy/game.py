@@ -1,12 +1,19 @@
+from ast import Constant
+from turtle import width
+
 import pygame
 
-def start_game(width: int = 800, height: int = 600):
-    pygame.init()
-    screen = pygame.display.set_mode((width, height))
-    return screen
+# ======================== config ======================== #
+width = 800
+height = 600
+running = True
+# ===================== End of config ==================== # 
+pygame.init()
+screen = pygame.display.set_mode((width, height))
 
- 
-def main():
-    start_game()
-    
-    pass
+
+
+while running:
+    for event in pygame.event.get():
+        if event.type == pygame.QUIT:
+            running = False
