@@ -30,15 +30,26 @@ def start_game(
             # ======== quitting ======== #
             if event.type == pygame.QUIT:
                 running = False
-
         # ========= Drawing ======== #
         
         # ======= Background ======= #
         screen.blit(background,(0,0))
 
         # ========= Player ========= #
-        
+        screen.blit(player,player_rect)
+            # ======== Movement ======== #
+        keys = pygame.key.get_pressed()
 
+        if keys[pygame.K_RIGHT]:
+            player_rect.x += 3
+
+        if keys[pygame.K_LEFT]:
+            player_rect.x -= 3 
+        if keys[pygame.K_UP]:
+            player_rect.y -= 3
+        if keys[pygame.K_DOWN]:
+            player_rect.y += 3
+       
         pygame.display.flip()
         clock.tick(fps)
     
