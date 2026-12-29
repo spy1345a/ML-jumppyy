@@ -1,3 +1,4 @@
+from numpy import greater
 import pygame
 from pathlib import Path
 
@@ -16,6 +17,9 @@ def start_game(
     pygame.init()
     screen = pygame.display.set_mode((width, height))
     clock = pygame.time.Clock()
+    gravity = 0.5
+    velocity_y = 0
+    
     # ==== Assets preloading === #
     background = pygame.image.load(Assets / "Bg.png").convert()
     player = pygame.image.load(Assets / "Bug_kinda.png").convert_alpha()
@@ -23,6 +27,7 @@ def start_game(
 
     player_rect.x = 100
     player_rect.y = 100
+    
 # ======== Gameloop ======== #
     while running:
         # ========== Event ========= #
@@ -37,12 +42,16 @@ def start_game(
 
         # ========= Player ========= #
         screen.blit(player,player_rect)
-            # ======== Movement ======== #
+
+        # ========= gravity ======== #
+        velocity_y += gravity
+        player_rect.y += velocity_y
+        
+        # ======== Movement ======== #
         keys = pygame.key.get_pressed()
 
         if keys[pygame.K_RIGHT]:
             player_rect.x += 3
-
         if keys[pygame.K_LEFT]:
             player_rect.x -= 3 
         if keys[pygame.K_UP]:
@@ -54,6 +63,7 @@ def start_game(
         clock.tick(fps)
     
     pygame.quit()
+
 
 
 def main():

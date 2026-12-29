@@ -6,6 +6,7 @@ is a Basic Ml project , making a bug jump
 ## Spefications
 - window width = 640 px , height = 360 px
 - background = 640x360, same as the winedow size
+- floor = 640x64
 - character sizes
     - Player = 32 x 32 px 
     - enemy_small = 16 x 16 px
