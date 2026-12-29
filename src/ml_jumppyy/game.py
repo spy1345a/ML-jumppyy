@@ -1,4 +1,3 @@
-from numpy import greater
 import pygame
 from pathlib import Path
 
@@ -17,17 +16,27 @@ def start_game(
     pygame.init()
     screen = pygame.display.set_mode((width, height))
     clock = pygame.time.Clock()
-    gravity = 0.5
+    gravity = 0.5 
     velocity_y = 0
+    jump_velocity = -1
     
     # ==== Assets preloading === #
     background = pygame.image.load(Assets / "Bg.png").convert()
+    
     player = pygame.image.load(Assets / "Bug_kinda.png").convert_alpha()
     player_rect = player.get_rect()
 
+     # ==== Player spawn temp === # WILL REMOVE 
     player_rect.x = 100
     player_rect.y = 100
-    
+
+    # ========= Ground ========= #
+    ground = pygame.image.load(Assets / "ground.png").convert()
+    ground_rect = ground.get_rect()
+
+    ground_rect.bottom = height
+    print(height)
+
 # ======== Gameloop ======== #
     while running:
         # ========== Event ========= #
@@ -35,10 +44,18 @@ def start_game(
             # ======== quitting ======== #
             if event.type == pygame.QUIT:
                 running = False
+            # ======== Jumpping ======== #
+            if event.type == pygame.KEYDOWN:
+                 if event.key == pygame.K_SPACE:
+                    if player_rect.bottom == ground_rect.top:
+                        velocity_y = jump_velocity
         # ========= Drawing ======== #
         
         # ======= Background ======= #
         screen.blit(background,(0,0))
+
+        # ========= Ground ========= #
+        screen.blit(ground,ground_rect)
 
         # ========= Player ========= #
         screen.blit(player,player_rect)
@@ -46,18 +63,12 @@ def start_game(
         # ========= gravity ======== #
         velocity_y += gravity
         player_rect.y += velocity_y
-        
-        # ======== Movement ======== #
-        keys = pygame.key.get_pressed()
 
-        if keys[pygame.K_RIGHT]:
-            player_rect.x += 3
-        if keys[pygame.K_LEFT]:
-            player_rect.x -= 3 
-        if keys[pygame.K_UP]:
-            player_rect.y -= 3
-        if keys[pygame.K_DOWN]:
-            player_rect.y += 3
+        # ======= Collucation ====== #
+        if player_rect.bottom >= ground_rect.top:
+            player_rect.bottom = ground_rect.top
+            velocity_y = 0
+
        
         pygame.display.flip()
         clock.tick(fps)
