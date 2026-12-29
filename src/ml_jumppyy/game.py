@@ -16,9 +16,9 @@ def start_game(
     pygame.init()
     screen = pygame.display.set_mode((width, height))
     clock = pygame.time.Clock()
-    gravity = 0.5 
+    gravity = 1 
     velocity_y = 0
-    jump_velocity = -1
+    jump_velocity = -12
     
     # ==== Assets preloading === #
     background = pygame.image.load(Assets / "Bg.png").convert()
