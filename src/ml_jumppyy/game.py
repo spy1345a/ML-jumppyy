@@ -85,7 +85,7 @@ def start_game(
             player_rect.bottom = ground_rect.top
             velocity_y = 0
 
-        if player_rect.left >= enemy_rect.right:
+        if player_rect.colliderect(enemy_rect):
              enemy_speed = 0
        
         pygame.display.flip()
