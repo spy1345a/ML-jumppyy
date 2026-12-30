@@ -16,9 +16,14 @@ def start_game(
     pygame.init()
     screen = pygame.display.set_mode((width, height))
     clock = pygame.time.Clock()
+    
+    # ====== Player values ===== #
     gravity = 1 
     velocity_y = 0
     jump_velocity = -12
+
+    # ====== Enemy values ====== #
+    ememy_speed = -10 
     
     # ==== Assets preloading === #
     background = pygame.image.load(Assets / "Bg.png").convert()
@@ -33,9 +38,15 @@ def start_game(
     # ========= Ground ========= #
     ground = pygame.image.load(Assets / "ground.png").convert()
     ground_rect = ground.get_rect()
-
     ground_rect.bottom = height
-    print(height)
+
+    # ========== Enemy ========= #
+    enemy = pygame.image.load(Assets / "big_rock.png").convert_alpha()
+    enemy_rect = enemy.get_rect()
+
+    # == TEMP WILL BE REMOVED == #
+    enemy_rect.left = width
+    enemy_rect.bottom = ground_rect.top
 
 # ======== Gameloop ======== #
     while running:
@@ -56,6 +67,10 @@ def start_game(
 
         # ========= Ground ========= #
         screen.blit(ground,ground_rect)
+
+        # ======= Enemy Rock ======= #
+        screen.blit(enemy,enemy_rect)
+        enemy_rect.y -= ememy_speed
 
         # ========= Player ========= #
         screen.blit(player,player_rect)
