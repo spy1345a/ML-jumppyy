@@ -1,5 +1,5 @@
 # Ml Jummpy
-is a Basic Ml project , making a bug jump
+is a Basic Ml project , making a bug jump, With a ML model
 
 
 
