@@ -23,7 +23,7 @@ def start_game(
     jump_velocity = -12
 
     # ====== Enemy values ====== #
-    ememy_speed = -10 
+    enemy_speed = -5 
     
     # ==== Assets preloading === #
     background = pygame.image.load(Assets / "Bg.png").convert()
@@ -70,7 +70,8 @@ def start_game(
 
         # ======= Enemy Rock ======= #
         screen.blit(enemy,enemy_rect)
-        enemy_rect.y -= ememy_speed
+        
+        enemy_rect.x += enemy_speed
 
         # ========= Player ========= #
         screen.blit(player,player_rect)
@@ -84,6 +85,8 @@ def start_game(
             player_rect.bottom = ground_rect.top
             velocity_y = 0
 
+        if player_rect.left >= enemy_rect.right:
+             enemy_speed = 0
        
         pygame.display.flip()
         clock.tick(fps)
